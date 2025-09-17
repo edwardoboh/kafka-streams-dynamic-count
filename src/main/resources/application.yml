@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: word-count
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      auto:
+        offset:
+          reset: latest
+    streams:
+      application-id: word-count-v1
+      properties:
+        cache:
+          max:
+            bytes:
+              buffering: 0
+        default:
+          key:
+            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+          value:
+            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
