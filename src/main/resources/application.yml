@@ -4,18 +4,22 @@ spring:
   kafka:
     bootstrap-servers: localhost:9092
     properties:
+      allow.auto.create.topics: true
       auto:
         offset:
           reset: latest
     streams:
       application-id: word-count-v1
+      auto-startup: false
       properties:
-        cache:
-          max:
-            bytes:
-              buffering: 0
-        default:
-          key:
-            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
-          value:
-            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        replication.factor: 1
+        num.stream.threads: 1
+        allow.auto.create.topics: true
+        statestore:
+          cache:
+            max:
+              bytes:
+                buffering: 0
+    consumer:
+      properties:
+        allow.auto.create.topics: true
